@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shamir Roy, DevOps Engineer</title>
+<meta name="claude:search" content="Portfolio page for Shamir Roy, a DevOps engineer. It has an interactive deploy pipeline, a toolbox, sample projects and contact details, styled as a terminal window.">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dfe3e8;--win:#fbfcfd;--bar:#cfd6de;--ink:#1b2430;--mute:#566273;--g:#0a7040;--y:#8a5a00;--line:#c5ced8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#05080a;--win:#0d1317;--bar:#1b252c;--ink:#d8e6df;--mute:#8aa096;--g:#4ef08a;--y:#ffcc55;--line:#26353d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#05080a;--win:#0d1317;--bar:#1b252c;--ink:#d8e6df;--mute:#8aa096;--g:#4ef08a;--y:#ffcc55;--line:#26353d;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:16px/1.7 "JetBrains Mono",ui-monospace,monospace;padding:24px 12px}
+.win{max-width:900px;margin:auto;background:var(--win);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 30px 70px #0005}
+nav{display:flex;gap:20px;flex-wrap:wrap;align-items:center;padding:12px 18px;background:var(--bar)}
+nav span{margin-right:auto;font-weight:700}
+a{color:inherit}
+header,section,footer{padding:40px clamp(18px,5vw,48px)}
+section,footer{border-top:1px dashed var(--line)}
+h1{font-size:clamp(2.2rem,9vw,5rem);line-height:1.1;color:var(--g)}
+h1::after{content:"▋";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+h2{font-size:1.2rem;margin-bottom:22px}
+h2::before,.cmd::before{content:"$ ";color:var(--g)}
+h3{font-size:1.1rem;color:var(--y)}
+.cmd{color:var(--mute)}
+.lead{max-width:36em;margin:18px 0 30px}
+.pipe{border-left:2px solid var(--line);margin-bottom:24px}
+.stage{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:6px 16px}
+.stage small{font-size:1em;color:var(--mute)}
+.stage.run{background:var(--bar)}.stage.run small{color:var(--y)}
+.stage.done small{color:var(--g)}
+button,.btn{font:700 1rem "JetBrains Mono",monospace;background:transparent;color:var(--g);border:2px solid var(--g);border-radius:6px;padding:11px 20px;cursor:pointer;display:inline-block;text-decoration:none}
+button:hover,.btn:hover{background:var(--g);color:var(--win)}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+#status{display:inline-block;margin:10px 0 0 14px;color:var(--mute)}
+dl{display:grid;grid-template-columns:240px 1fr;gap:8px 20px}
+dt{color:var(--y)}
+.proj{padding:18px 0;border-bottom:1px solid var(--line)}
+.proj b{float:right;margin-left:16px;color:var(--g);font-size:1.4rem}
+.proj p{color:var(--mute)}
+footer p{margin-bottom:22px}
+.btn{overflow-wrap:anywhere}
+@media(max-width:640px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){h1::after{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="win">
+<nav><span>shamir@prod: ~</span><a href="#tools">Toolbox</a><a href="#work">Projects</a><a href="#contact">Contact</a></nav>
+<header>
+<p class="cmd">whoami</p>
+<h1>Shamir Roy</h1>
+<p class="lead">DevOps engineer. I build pipelines and cloud infrastructure that make shipping software calm, repeatable and boring in the best way.</p>
+<div class="pipe">
+<div class="stage">Build<small>Docker images</small></div>
+<div class="stage">Test<small>Automated checks</small></div>
+<div class="stage">Provision<small>Terraform</small></div>
+<div class="stage">Deploy<small>Kubernetes</small></div>
+</div>
+<button id="go">Run the pipeline</button><span id="status" aria-live="polite">See how I ship.</span>
+</header>
+<section id="tools">
+<h2>Toolbox</h2>
+<dl>
+<div><dt>Cloud</dt><dd>AWS, Azure, Google Cloud</dd></div>
+<div><dt>Containers</dt><dd>Docker, Kubernetes, Helm</dd></div>
+<div><dt>Infrastructure as code</dt><dd>Terraform, Ansible</dd></div>
+<div><dt>CI/CD</dt><dd>GitHub Actions, Jenkins, GitLab CI, Argo CD</dd></div>
+<div><dt>Observability</dt><dd>Prometheus, Grafana, ELK</dd></div>
+<div><dt>Scripting</dt><dd>Linux, Bash, Python</dd></div>
+</dl>
+</section>
+<section id="work">
+<h2>Projects</h2>
+<article class="proj"><b>12 min</b><div><h3>Zero-downtime delivery pipeline</h3><p>Blue-green releases with automatic rollback using GitHub Actions and Argo CD.</p></div></article>
+<article class="proj"><b>100%</b><div><h3>Infrastructure from one command</h3><p>Reusable Terraform modules that recreate staging and production identically.</p></div></article>
+<article class="proj"><b>−60%</b><div><h3>Alerts that matter</h3><p>Prometheus and Grafana dashboards with service-level alerting to cut on-call noise.</p></div></article>
+</section>
+<footer id="contact">
+<h2>Let’s ship something.</h2>
+<p>Open to DevOps and platform engineering opportunities.</p>
+<a class="btn" href="mailto:you@example.com">Email me at shamirroy2020@gmail.com</a>
+</footer>
+</div>
+
+<script>
+const go=document.getElementById('go'),s=[...document.querySelectorAll('.stage')],st=document.getElementById('status'),names=s.map(e=>e.querySelector('small').textContent);
+go.onclick=async()=>{
+go.disabled=true;
+s.forEach((e,i)=>{e.className='stage';e.querySelector('small').textContent=names[i]});
+for(const e of s){e.classList.add('run');st.textContent='Running '+e.firstChild.textContent+'…';await new Promise(r=>setTimeout(r,900));e.className='stage done';e.querySelector('small').textContent='✓ Passed'}
+st.textContent='Deployed. All stages passed.';go.textContent='Run it again';go.disabled=false};
+</script>
+</body>
+</html>
