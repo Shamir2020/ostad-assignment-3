@@ -1,0 +1,258 @@
+        :root {
+            --bg: #dfe3e8;
+            --win: #fbfcfd;
+            --bar: #cfd6de;
+            --ink: #1b2430;
+            --mute: #566273;
+            --g: #0a7040;
+            --y: #8a5a00;
+            --line: #c5ced8;
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        @media(prefers-color-scheme:dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #05080a;
+                --win: #0d1317;
+                --bar: #1b252c;
+                --ink: #d8e6df;
+                --mute: #8aa096;
+                --g: #4ef08a;
+                --y: #ffcc55;
+                --line: #26353d;
+                color-scheme: dark
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #05080a;
+            --win: #0d1317;
+            --bar: #1b252c;
+            --ink: #d8e6df;
+            --mute: #8aa096;
+            --g: #4ef08a;
+            --y: #ffcc55;
+            --line: #26353d;
+            color-scheme: dark
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: env(safe-area-inset-top, 0px)
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font: 16px/1.7 "JetBrains Mono", ui-monospace, monospace;
+            padding: 24px 12px
+        }
+
+        .win {
+            max-width: 900px;
+            margin: auto;
+            background: var(--win);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 30px 70px #0005
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 12px 18px;
+            background: var(--bar)
+        }
+
+        nav span {
+            margin-right: auto;
+            font-weight: 700
+        }
+
+        a {
+            color: inherit
+        }
+
+        header,
+        section,
+        footer {
+            padding: 40px clamp(18px, 5vw, 48px)
+        }
+
+        section,
+        footer {
+            border-top: 1px dashed var(--line)
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 9vw, 5rem);
+            line-height: 1.1;
+            color: var(--g)
+        }
+
+        h1::after {
+            content: "▋";
+            animation: blink 1s steps(1) infinite
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0
+            }
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            margin-bottom: 22px
+        }
+
+        h2::before,
+        .cmd::before {
+            content: "$ ";
+            color: var(--g)
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            color: var(--y)
+        }
+
+        .cmd {
+            color: var(--mute)
+        }
+
+        .lead {
+            max-width: 36em;
+            margin: 18px 0 30px
+        }
+
+        .pipe {
+            border-left: 2px solid var(--line);
+            margin-bottom: 24px
+        }
+
+        .stage {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 6px 16px
+        }
+
+        .stage small {
+            font-size: 1em;
+            color: var(--mute)
+        }
+
+        .stage.run {
+            background: var(--bar)
+        }
+
+        .stage.run small {
+            color: var(--y)
+        }
+
+        .stage.done small {
+            color: var(--g)
+        }
+
+        button,
+        .btn {
+            font: 700 1rem "JetBrains Mono", monospace;
+            background: transparent;
+            color: var(--g);
+            border: 2px solid var(--g);
+            border-radius: 6px;
+            padding: 11px 20px;
+            cursor: pointer;
+            display: inline-block;
+            text-decoration: none
+        }
+
+        button:hover,
+        .btn:hover {
+            background: var(--g);
+            color: var(--win)
+        }
+
+        button:disabled {
+            opacity: .6;
+            cursor: wait
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--y);
+            outline-offset: 3px
+        }
+
+        #status {
+            display: inline-block;
+            margin: 10px 0 0 14px;
+            color: var(--mute)
+        }
+
+        dl {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 8px 20px
+        }
+
+        dt {
+            color: var(--y)
+        }
+
+        .proj {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .proj b {
+            float: right;
+            margin-left: 16px;
+            color: var(--g);
+            font-size: 1.4rem
+        }
+
+        .proj p {
+            color: var(--mute)
+        }
+
+        footer p {
+            margin-bottom: 22px
+        }
+
+        .btn {
+            overflow-wrap: anywhere
+        }
+
+        @media(max-width:640px) {
+            dl {
+                grid-template-columns: 1fr;
+                gap: 0
+            }
+
+            dd {
+                margin-bottom: 12px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            h1::after {
+                animation: none
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+        }
